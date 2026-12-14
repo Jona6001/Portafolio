@@ -1,107 +1,119 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react'
+import { FaGithub } from 'react-icons/fa'
+import SectionLink from '../ui/SectionLink'
+import { profile } from '../../data/profile'
+
+const LINKS = [
+  { id: 'top', label: 'Inicio' },
+  { id: 'about', label: 'Sobre mí' },
+  { id: 'services', label: 'Servicios' },
+  { id: 'work', label: 'Proyectos' },
+  { id: 'contact', label: 'Contacto' },
+]
 
 export default function Navbar() {
-  const sideMenuRef = useRef();
-  const navRef = useRef();
-  const navLinkRef = useRef();
-
-  const openMenu = () => {
-    sideMenuRef.current.style.transform = 'translateX(-16rem)';
-  }
-
-  const closeMenu = () => {
-    sideMenuRef.current.style.transform = 'translateX(16rem)';
-  }
-
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle('dark');
-    if (document.documentElement.classList.contains('dark')) {
-      localStorage.theme = 'dark';
-    } else {
-      localStorage.theme = 'light';
-    }
-  }
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        navRef.current.classList.add('bg-white', 'bg-opacity-50', 'backdrop-blur-lg', 'shadow-sm', 'dark:bg-darkTheme', 'dark:shadow-white/20');
-        navLinkRef.current.classList.remove('bg-white', 'shadow-sm', 'bg-opacity-50', 'dark:border', 'dark:border-white/30', "dark:bg-transparent");
-      } else {
-        navRef.current.classList.remove('bg-white', 'bg-opacity-50', 'backdrop-blur-lg', 'shadow-sm', 'dark:bg-darkTheme', 'dark:shadow-white/20');
-        navLinkRef.current.classList.add('bg-white', 'shadow-sm', 'bg-opacity-50', 'dark:border', 'dark:border-white/30', "dark:bg-transparent");
-      }
-    }
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-    window.addEventListener('scroll', handleScroll);
+  // El tema inicial lo pone un script en index.html (evita el parpadeo); aquí solo se alterna.
+  const toggleTheme = () => {
+    const dark = document.documentElement.classList.toggle('dark')
+    localStorage.theme = dark ? 'dark' : 'light'
+  }
 
-    // Configuración inicial del tema
-    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <>
-      <nav ref={navRef} className="w-full fixed px-5 lg:px-8 xl:px-[8%] py-2 flex items-center justify-between z-50 font-montserrat">
+    <nav
+      className={`fixed z-50 flex w-full items-center justify-between px-5 py-2 font-montserrat transition-colors duration-300 lg:px-8 xl:px-[8%] ${
+        scrolled ? 'bg-white/60 shadow-sm backdrop-blur-lg dark:bg-darkTheme/80 dark:shadow-white/10' : ''
+      }`}
+    >
+      <SectionLink to="top" aria-label="Ir al inicio">
+        <img src="/assets/brand/logoMR.png" alt="MakitReal Devs" className="mr-10 w-28 cursor-pointer" />
+      </SectionLink>
 
-        {/* Logo */}
-        <a href="#">
-          <img src="./assets/logoMR.png" alt="Logo" className="w-28 cursor-pointer mr-10 dark:hidden" />
-          <img src="./assets/logoMR.png" alt="Logo" className="w-28 cursor-pointer mr-10 hidden dark:block" />
+      <ul
+        className={`hidden items-center gap-6 rounded-full px-12 py-3 transition-colors md:flex lg:gap-8 ${
+          scrolled ? '' : 'bg-white/50 shadow-sm dark:border dark:border-white/30 dark:bg-transparent'
+        }`}
+      >
+        {LINKS.map((l) => (
+          <li key={l.id}>
+            <SectionLink to={l.id} className="transition hover:text-[#16a34a] dark:hover:text-[#4ade80]">
+              {l.label}
+            </SectionLink>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex items-center gap-4">
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Mi GitHub"
+          title={`GitHub: ${profile.githubUser}`}
+          className="transition hover:text-[#16a34a] dark:hover:text-[#4ade80]"
+        >
+          <FaGithub className="h-6 w-6" />
         </a>
 
-        {/* Menú principal */}
-        <ul ref={navLinkRef} className="hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 bg-white shadow-sm bg-opacity-50 dark:border dark:border-white/30 dark:bg-transparent">
-          <li><a className='hover:text-gray-500 dark:hover:text-gray-300 transition' href="#top">Inicio</a></li>
-          <li><a className='hover:text-gray-500 dark:hover:text-gray-300 transition' href="#about">Sobre mí</a></li>
-          <li><a className='hover:text-gray-500 dark:hover:text-gray-300 transition' href="#services">Servicios</a></li>
-          <li><a className='hover:text-gray-500 dark:hover:text-gray-300 transition' href="#work">Mis proyectos</a></li>
-          <li><a className='hover:text-gray-500 dark:hover:text-gray-300 transition' href="#contact">Contáctame</a></li>
-        </ul>
+        <button type="button" onClick={toggleTheme} aria-label="Cambiar tema claro u oscuro">
+          <img src="/assets/icons/moon_icon.png" alt="" className="w-5 dark:hidden" />
+          <img src="/assets/icons/sun_icon.png" alt="" className="hidden w-5 dark:block" />
+        </button>
 
-        {/* Botones y menú móvil */}
-        <div className="flex items-center gap-4">
+        <SectionLink
+          to="contact"
+          className="ml-2 hidden items-center gap-3 rounded-full border border-gray-300 px-8 py-1.5 hover:bg-slate-100/70 lg:flex dark:border-white/30 dark:hover:bg-darkHover"
+        >
+          Contactar
+          <img src="/assets/icons/arrow-icon.png" alt="" className="w-3 dark:hidden" />
+          <img src="/assets/icons/arrow-icon-dark.png" alt="" className="hidden w-3 dark:block" />
+        </SectionLink>
 
-          {/* Cambiar tema */}
-          <button onClick={toggleTheme}>
-            <img src="./assets/moon_icon.png" alt="" className="w-5 dark:hidden" />
-            <img src="./assets/sun_icon.png" alt="" className="w-5 hidden dark:block" />
-          </button>
+        <button type="button" className="ml-1 block md:hidden" onClick={() => setMenuOpen(true)} aria-label="Abrir menú">
+          <img src="/assets/icons/menu-black.png" alt="" className="w-6 dark:hidden" />
+          <img src="/assets/icons/menu-white.png" alt="" className="hidden w-6 dark:block" />
+        </button>
+      </div>
 
-          {/* Botón de contacto */}
-          <a href="#contact" className="hidden lg:flex items-center gap-3 px-8 py-1.5 border border-gray-300 hover:bg-slate-100/70 dark:hover:bg-darkHover rounded-full ml-4 dark:border-white/30">
-            Contactar
-            <img src="./assets/arrow-icon.png" alt="" className="w-3 dark:hidden" />
-            <img src="./assets/arrow-icon-dark.png" alt="" className="w-3 hidden dark:block" />
+      {/* Menú móvil */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/30 transition-opacity md:hidden ${menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
+      <ul
+        className={`fixed bottom-0 right-0 top-0 z-50 flex h-screen w-64 flex-col gap-5 bg-[#f0fdf4] px-10 py-20 font-montserrat transition-transform duration-500 md:hidden dark:bg-darkHover dark:text-white ${
+          menuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <button type="button" className="absolute right-6 top-6" onClick={closeMenu} aria-label="Cerrar menú">
+          <img src="/assets/icons/close-black.png" alt="" className="w-5 dark:hidden" />
+          <img src="/assets/icons/close-white.png" alt="" className="hidden w-5 dark:block" />
+        </button>
+        {LINKS.map((l) => (
+          <li key={l.id}>
+            <SectionLink to={l.id} onClick={closeMenu}>
+              {l.label}
+            </SectionLink>
+          </li>
+        ))}
+        <li>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2" onClick={closeMenu}>
+            <FaGithub className="h-5 w-5" /> GitHub
           </a>
-
-          {/* Botón menú móvil */}
-          <button className="block md:hidden ml-3" onClick={openMenu}>
-            <img src="./assets/menu-black.png" alt="" className="w-6 dark:hidden" />
-            <img src="./assets/menu-white.png" alt="" className="w-6 hidden dark:block" />
-          </button>
-
-        </div>
-
-        {/* Menú móvil */}
-        <ul ref={sideMenuRef} className="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 font-montserrat dark:bg-darkHover dark:text-white">
-          <div className="absolute right-6 top-6" onClick={closeMenu}>
-            <img src="./assets/close-black.png" alt="" className="w-5 cursor-pointer dark:hidden" />
-            <img src="./assets/close-white.png" alt="" className="w-5 cursor-pointer hidden dark:block" />
-          </div>
-          <li><a href="#top" onClick={closeMenu}>Inicio</a></li>
-          <li><a href="#about" onClick={closeMenu}>Sobre mí</a></li>
-          <li><a href="#services" onClick={closeMenu}>Servicios</a></li>
-          <li><a href="#work" onClick={closeMenu}>Mis proyectos</a></li>
-          <li><a href="#contact" onClick={closeMenu}>Contáctame</a></li>
-        </ul>
-
-      </nav>
-    </>
-  );
+        </li>
+      </ul>
+    </nav>
+  )
 }

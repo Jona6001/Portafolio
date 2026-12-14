@@ -25,24 +25,24 @@ export default function Contact() {
       } else {
         setResult(res.message || "Ocurrió un error");
       }
-    } catch (error) {
+    } catch {
       setResult("Error de conexión");
     }
   };
 
   return (
-    <section>
-      <h4 id="contact" className="w-full px-[6%] py-16 mt-2 scroll-mt-80 text-center text-lg font-semibold text-[#16a34a]">
-      Contáctame 
-        </h4>
+    <section id="contact" className="w-full px-[6%] py-16 font-montserrat">
+      <h4 className="mb-2 text-center text-lg text-[#16a34a] dark:text-[#4ade80]">
+        Contáctame
+      </h4>
 
-      <h2 className="text-center text-5xl -mt-16 mb-0 font-semibold text-[#14532d] dark:text-[#bbf7d0]">
+      <h2 className="text-center text-4xl font-semibold text-[#14532d] sm:text-5xl dark:text-[#bbf7d0]">
         Ponte en contacto
       </h2>
 
       <p className="text-center max-w-2xl mx-auto mt-5 mb-12 text-[#166534]/80 dark:text-[#bbf7d0]/80">
-        ¡Me encantaría saber de ti! Si tienes alguna pregunta, comentario o
-        sugerencia, utiliza el formulario a continuación.
+        ¡Me encantaría saber de ti! Si tienes un proyecto, una pregunta o una
+        sugerencia, escríbeme con el formulario.
       </p>
 
       <form onSubmit={onSubmit} className="max-w-2xl mx-auto">
@@ -84,7 +84,7 @@ export default function Contact() {
         >
           Enviar ahora
           <img
-            src="./assets/right-arrow-white.png"
+            src="/assets/icons/right-arrow-white.png"
             alt=""
             className="w-4"
           />

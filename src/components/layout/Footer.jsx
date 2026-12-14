@@ -1,36 +1,52 @@
-import { Instagram} from "lucide-react";
+import { FaGithub, FaInstagram } from 'react-icons/fa'
+import { profile } from '../../data/profile'
 
 export default function Footer() {
   return (
-    <footer className=" text-[#14532d] dark:text-[#bbf7d0] font-sans">
-      {/* Logo */}
+    <footer className="mt-20 font-montserrat text-[#14532d] dark:text-[#bbf7d0]">
       <div className="text-center">
-        <img src="./assets/logoMR.png" alt="Logo" className="w-20 mx-auto mb-1 dark:hidden" />
-        <img src="./assets/logoMR.png" alt="Logo" className="w-20 mx-auto mb-1 hidden dark:block" />
+        <img src="/assets/brand/logoMR.png" alt="MakitReal Devs" className="mx-auto mb-1 w-20" />
 
-        {/* Email */}
-        <div className="w-max flex items-center gap-2 mx-auto mb-4">
-          <img src="./assets/mail_icon.png" alt="Correo" className="w-5 dark:hidden" />
-          <img src="./assets/mail_icon_dark.png" alt="Correo" className="w-5 hidden dark:block" />
-          <a href="mailto:jonathanrioscontact@gmail.com" className="hover:underline">
-           jonathanrioscontact@gmail.com
+        <div className="mx-auto mb-4 flex w-max items-center gap-2">
+          <img src="/assets/icons/mail_icon.png" alt="" className="w-5 dark:hidden" />
+          <img src="/assets/icons/mail_icon_dark.png" alt="" className="hidden w-5 dark:block" />
+          <a href={`mailto:${profile.email}`} className="hover:underline">
+            {profile.email}
           </a>
         </div>
 
-        {/* Redes sociales */}
         <div className="flex items-center justify-center gap-6">
-          <a href="https://www.instagram.com/makeitreal_devs/" target="_blank" rel="noopener noreferrer">
-            <Instagram className="w-6 h-6 hover:text-[#4ade80] transition-colors" />
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="flex items-center gap-2 transition-colors hover:text-[#16a34a] dark:hover:text-[#4ade80]"
+          >
+            <FaGithub className="h-6 w-6" />
+            <span className="text-sm">{profile.githubUser}</span>
+          </a>
+          <a
+            href={profile.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de MakitReal Devs"
+            className="transition-colors hover:text-[#16a34a] dark:hover:text-[#4ade80]"
+          >
+            <FaInstagram className="h-6 w-6" />
           </a>
         </div>
       </div>
 
-      {/* Pie de página */}
-      <div className="text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-3">
+      <div className="mx-[10%] mt-12 border-t border-gray-400 py-3 text-center text-sm">
         <p>
-          © {new Date().getFullYear()} <a href="https://www.instagram.com/makeitreal_devs/" className="hover:underline">MakitReal</a>. Todos los derechos reservados.
+          © {new Date().getFullYear()} {profile.name} ·{' '}
+          <a href={profile.studio.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            {profile.studio.name}
+          </a>
+          . Todos los derechos reservados.
         </p>
       </div>
     </footer>
-  );
+  )
 }

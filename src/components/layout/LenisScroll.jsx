@@ -1,28 +1,27 @@
-import { useEffect } from "react";
-import Lenis from "lenis";
+import { useEffect } from 'react'
+import Lenis from 'lenis'
+import { setLenis } from '../../lib/scroll'
 
+// Scroll suave. Los enlaces a secciones los maneja SectionLink (no el modo "anchors" de Lenis),
+// para que funcionen igual desde la portada y desde las páginas de proyecto.
 export default function LenisScroll() {
-    useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.2,
-            smoothWheel: true,
-            smoothTouch: false,
-            anchors: {
-                offset: -100,
-            },
-        });
+  useEffect(() => {
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true })
+    setLenis(lenis)
 
-        const raf = (time) => {
-            lenis.raf(time);
-            requestAnimationFrame(raf);
-        };
+    let frame
+    const raf = (time) => {
+      lenis.raf(time)
+      frame = requestAnimationFrame(raf)
+    }
+    frame = requestAnimationFrame(raf)
 
-        requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(frame)
+      lenis.destroy()
+      setLenis(null)
+    }
+  }, [])
 
-        return () => {
-            lenis.destroy();
-        };
-    }, []);
-
-    return null;
+  return null
 }

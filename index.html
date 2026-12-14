@@ -1,22 +1,38 @@
 <!doctype html>
 <html lang="es">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/assets/logoMR.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jonathan Rios</title>
-  <!-- Conexión previa para acelerar la carga de las fuentes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta
+      name="description"
+      content="Portafolio de Jonathan Rios, desarrollador web full-stack en Durango, México. Creador de Zuorden, punto de venta en la nube para restaurantes."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
-  <!-- Fuente Montserrat (profesional y moderna) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jonathan Rios · Desarrollador full-stack" />
+    <meta
+      property="og:description"
+      content="Proyectos en producción, hackatones y aplicaciones web y móviles: Zuorden, SunPlus, Zuorden × Pey y más."
+    />
+    <meta property="og:url" content="https://portafolio-alpha-ten-94.vercel.app/" />
+    <meta property="og:image" content="https://portafolio-alpha-ten-94.vercel.app/assets/projects/zuorden/landing.webp" />
 
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-<body class="overflow-x-hidden font-Outfit leading-8 dark:bg-darkTheme dark:text-white">
+    <!-- Aplica el tema guardado antes de pintar, para que no parpadee al cargar. -->
+    <script>
+      try {
+        const dark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body class="overflow-x-hidden leading-8 dark:bg-darkTheme dark:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-</body>
-
+  </body>
 </html>
