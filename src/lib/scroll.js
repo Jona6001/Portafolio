@@ -18,7 +18,12 @@ export function scrollToSection(id, { immediate = false } = {}) {
   }
   const el = document.getElementById(id)
   if (!el) return false
-  if (lenis) lenis.scrollTo(el, { offset: NAV_OFFSET, immediate })
+  if (lenis) {
+    // Lenis mide el alto de la página con 250 ms de retraso. Al venir de una página de
+    // proyecto (más corta), aún usaría ese alto y se quedaría antes de llegar a la sección.
+    lenis.resize()
+    lenis.scrollTo(el, { offset: NAV_OFFSET, immediate })
+  }
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + NAV_OFFSET, behavior: immediate ? 'auto' : 'smooth' })
   return true
 }
