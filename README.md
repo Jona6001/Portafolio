@@ -37,7 +37,6 @@ VITE_WEB3FORMS_KEY=...   # access key de Web3Forms para el formulario de contact
 │   └── assets/
 │       ├── brand/           logo de MakitReal Devs
 │       ├── icons/           iconos de la interfaz (tema, menú, flechas, correo)
-│       ├── illustrations/   ilustraciones de las secciones
 │       ├── profile/         fotos de perfil
 │       └── projects/<slug>/ capturas de cada proyecto
 ├── scripts/

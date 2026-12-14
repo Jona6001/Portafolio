@@ -30,30 +30,25 @@ export default function Services() {
       <h4 className="mb-2 text-center text-lg text-[#16a34a] dark:text-[#4ade80]">Servicios que ofrezco</h4>
       <h2 className="mb-12 text-center text-4xl font-semibold sm:text-5xl">Mis servicios</h2>
 
-      {/* Apilado hasta lg; desde lg, texto e imagen lado a lado */}
-      <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
-        <div className="flex w-full max-w-3xl flex-col gap-8 lg:max-w-none lg:flex-1">
-          {SERVICES.map(({ name, icon: Icon, description }) => (
-            <div key={name} className="group flex items-start gap-4 transition-transform duration-500 hover:-translate-y-1">
-              <div className="flex shrink-0 items-center justify-center rounded-full bg-[#16a34a]/10 p-3 transition-colors group-hover:bg-[#4ade80]/20">
-                <Icon className="h-7 w-7 text-[#16a34a] sm:h-8 sm:w-8" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="mb-1 text-lg font-semibold transition-colors group-hover:text-[#16a34a] dark:group-hover:text-[#4ade80]">
-                  {name}
-                </h3>
-                <p className="text-[15px] leading-7 text-gray-600 sm:text-base sm:leading-8 dark:text-gray-300">{description}</p>
-              </div>
+      {/* Una columna (icono a la izquierda) hasta lg; desde lg, tres tarjetas lado a lado */}
+      <ul className="mx-auto grid max-w-3xl grid-cols-1 gap-5 lg:max-w-none lg:grid-cols-3 lg:gap-6">
+        {SERVICES.map(({ name, icon: Icon, description }) => (
+          <li
+            key={name}
+            className="group flex items-start gap-4 rounded-xl border border-gray-300 p-5 duration-500 hover:-translate-y-1 hover:bg-[#16a34a]/10 sm:p-6 lg:flex-col dark:border-white/30 dark:hover:bg-[#4ade80]/10"
+          >
+            <div className="flex shrink-0 items-center justify-center rounded-full bg-[#16a34a]/10 p-3 transition-colors group-hover:bg-[#4ade80]/20">
+              <Icon className="h-7 w-7 text-[#16a34a] sm:h-8 sm:w-8" />
             </div>
-          ))}
-        </div>
-
-        <img
-          src="/assets/illustrations/img-service.png"
-          alt="Ilustración de desarrollo web"
-          className="w-full max-w-xs select-none rounded-xl sm:max-w-sm lg:w-[38%] lg:max-w-md"
-        />
-      </div>
+            <div className="min-w-0">
+              <h3 className="mb-1 text-lg font-semibold transition-colors group-hover:text-[#16a34a] lg:mb-2 dark:group-hover:text-[#4ade80]">
+                {name}
+              </h3>
+              <p className="text-[15px] leading-7 text-gray-600 dark:text-gray-300">{description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
