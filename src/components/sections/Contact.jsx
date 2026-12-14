@@ -31,7 +31,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="w-full px-[6%] py-16 font-montserrat">
+    <section id="contact" className="section-container py-16 font-montserrat sm:py-20">
       <h4 className="mb-2 text-center text-lg text-[#16a34a] dark:text-[#4ade80]">
         Contáctame
       </h4>
@@ -40,7 +40,7 @@ export default function Contact() {
         Ponte en contacto
       </h2>
 
-      <p className="text-center max-w-2xl mx-auto mt-5 mb-12 text-[#166534]/80 dark:text-[#bbf7d0]/80">
+      <p className="mx-auto mb-10 mt-5 max-w-2xl text-center text-[15px] leading-7 text-[#166534]/80 sm:mb-12 sm:text-base dark:text-[#bbf7d0]/80">
         ¡Me encantaría saber de ti! Si tienes un proyecto, una pregunta o una
         sugerencia, escríbeme con el formulario.
       </p>
@@ -52,13 +52,13 @@ export default function Contact() {
           value="Nuevo envío de formulario"
         />
 
-        <div className="grid grid-cols-auto gap-6 mt-10 mb-8">
+        <div className="mb-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <input
             type="text"
             name="name"
             required
             placeholder="Ingresa tu nombre"
-            className="flex-1 px-3 py-2 focus:ring-1 outline-none border border-gray-300 dark:border-white/30 rounded-md bg-white dark:bg-darkHover/30"
+            className="min-h-12 w-full min-w-0 rounded-md border border-gray-300 bg-white px-4 py-3 text-base outline-none focus:ring-2 focus:ring-[#16a34a]/50 dark:border-white/30 dark:bg-darkHover/30"
           />
 
           <input
@@ -66,7 +66,7 @@ export default function Contact() {
             name="email"
             required
             placeholder="Ingresa tu correo electrónico"
-            className="flex-1 px-3 py-2 focus:ring-1 outline-none border border-gray-300 dark:border-white/30 rounded-md bg-white dark:bg-darkHover/30"
+            className="min-h-12 w-full min-w-0 rounded-md border border-gray-300 bg-white px-4 py-3 text-base outline-none focus:ring-2 focus:ring-[#16a34a]/50 dark:border-white/30 dark:bg-darkHover/30"
           />
         </div>
 
@@ -75,12 +75,12 @@ export default function Contact() {
           name="message"
           required
           placeholder="Escribe tu mensaje"
-          className="w-full px-4 py-2 focus:ring-1 outline-none border border-gray-300 dark:border-white/30 rounded-md bg-white mb-6 dark:bg-darkHover/30"
+          className="mb-6 w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-base outline-none focus:ring-2 focus:ring-[#16a34a]/50 dark:border-white/30 dark:bg-darkHover/30"
         />
 
         <button
           type="submit"
-          className="py-2 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border dark:border-white/30 dark:hover:bg-darkHover"
+          className="mx-auto flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-black/80 px-8 py-3 text-white duration-500 hover:bg-black sm:w-max dark:border dark:border-white/30 dark:bg-transparent dark:hover:bg-darkHover"
         >
           Enviar ahora
           <img
@@ -90,7 +90,7 @@ export default function Contact() {
           />
         </button>
 
-        <p className="mt-4 text-center">{result}</p>
+        <p className="mt-4 text-center" aria-live="polite">{result}</p>
       </form>
     </section>
   );

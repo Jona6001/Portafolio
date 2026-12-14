@@ -29,3 +29,22 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+@layer components {
+  /* Contenedor común de las secciones: mismo ancho máximo y márgenes en todo el sitio. */
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+}
+
+/* Respeta "reducir movimiento" del sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -39,24 +39,21 @@ export default function About() {
   ]
 
   return (
-    <section
-      id="about"
-      className="w-full px-[6%] py-14 font-montserrat text-[#14532d] lg:px-[12%] dark:text-[#bbf7d0]"
-    >
+    <section id="about" className="section-container py-16 font-montserrat text-[#14532d] sm:py-20 dark:text-[#bbf7d0]">
       <h4 className="mb-2 text-center text-lg text-[#16a34a] dark:text-[#4ade80]">Introducción</h4>
       <h2 className="mb-12 text-center text-4xl font-semibold sm:text-5xl">Sobre mí</h2>
 
-      <div className="my-5 flex w-full flex-col items-center gap-16 lg:flex-row lg:gap-20">
-        {/* Foto con sello giratorio */}
-        <div className="relative mx-auto max-w-max">
+      {/* Foto + presentación: apiladas en celular y tablet, lado a lado desde lg */}
+      <div className="flex flex-col items-center gap-14 lg:flex-row lg:items-center lg:gap-16">
+        <div className="relative mx-auto shrink-0 lg:mx-0">
           <img
             src="/assets/profile/Jona2.jpg"
             alt={profile.name}
-            className="w-56 max-w-none rounded-3xl border-4 border-white sm:w-80"
+            className="w-52 rounded-3xl border-4 border-white object-cover sm:w-64 lg:w-72 xl:w-80"
           />
-          <div className="absolute bottom-0 right-0 flex h-28 w-28 translate-x-1/4 translate-y-1/3 items-center justify-center rounded-full border-4 border-[#16a34a]/10 bg-white shadow-[0_4px_55px_rgba(22,197,94,0.2)] sm:h-40 sm:w-40 dark:border-[#4ade80]/30 dark:bg-[#53ED6F]">
-            <div className="relative flex h-24 w-24 items-center justify-center sm:h-32 sm:w-32">
-              <svg viewBox="0 0 100 100" className="h-24 w-24 animate-spin_slow sm:h-32 sm:w-32" aria-hidden="true">
+          <div className="absolute bottom-0 right-0 flex h-24 w-24 translate-x-1/4 translate-y-1/3 items-center justify-center rounded-full border-4 border-[#16a34a]/10 bg-white shadow-[0_4px_55px_rgba(22,197,94,0.2)] sm:h-32 sm:w-32 xl:h-40 xl:w-40 dark:border-[#4ade80]/30 dark:bg-[#53ED6F]">
+            <div className="relative flex h-full w-full items-center justify-center p-1">
+              <svg viewBox="0 0 100 100" className="h-full w-full animate-spin_slow" aria-hidden="true">
                 <defs>
                   <path id="circlePath" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" />
                 </defs>
@@ -66,56 +63,55 @@ export default function About() {
                   </textPath>
                 </text>
               </svg>
-              <AiOutlineCoffee className="pointer-events-none absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 text-[#5E1EBD]" />
+              <AiOutlineCoffee className="pointer-events-none absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 text-[#5E1EBD] sm:h-10 sm:w-10" />
             </div>
           </div>
         </div>
 
-        {/* Descripción */}
-        <div className="flex-1">
-          <p className="mb-10 max-w-2xl leading-8 text-[#166534]/80 dark:text-[#bbf7d0]/80">
-            Soy <span className="font-semibold text-[#16a34a] dark:text-[#4ade80]">{profile.name}</span>, desarrollador de
-            páginas y aplicaciones web de {profile.location}. Inicié en la programación a principios de 2021 creando
-            proyectos con JavaScript, React, Node.js y Python. Hoy desarrollo sistemas completos, del frontend a la base de
-            datos. También soy creador y desarrollador de{' '}
-            <a
-              href={profile.studio.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#16a34a] hover:underline"
-            >
-              {profile.studio.name}
-            </a>
-            , un proyecto junto a compañeros del desarrollo enfocado en crear productos tecnológicos, compartir
-            conocimiento y ofrecer soluciones reales mediante software.
-          </p>
+        <p className="max-w-3xl text-[15px] leading-8 text-[#166534]/80 sm:text-base lg:text-lg lg:leading-9 dark:text-[#bbf7d0]/80">
+          Soy <span className="font-semibold text-[#16a34a] dark:text-[#4ade80]">{profile.name}</span>, desarrollador de
+          páginas y aplicaciones web de {profile.location}. Inicié en la programación a principios de 2021 creando proyectos
+          con JavaScript, React, Node.js y Python. Hoy desarrollo sistemas completos, del frontend a la base de datos.
+          También soy creador y desarrollador de{' '}
+          <a
+            href={profile.studio.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#16a34a] hover:underline"
+          >
+            {profile.studio.name}
+          </a>
+          , un proyecto junto a compañeros del desarrollo enfocado en crear productos tecnológicos, compartir conocimiento y
+          ofrecer soluciones reales mediante software.
+        </p>
+      </div>
 
-          <ul className="grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
-            {data.map((item) => (
-              <li
-                key={item.name}
-                className="rounded-xl border border-gray-300 p-6 duration-500 hover:-translate-y-1 hover:bg-[#16a34a]/10 dark:border-white/30 dark:hover:bg-[#4ade80]/10"
-              >
-                {item.icon}
-                <h3 className="my-2 font-semibold text-[#14532d] dark:text-[#bbf7d0]">{item.name}</h3>
-                <p className="text-sm leading-6 text-gray-600 dark:text-white/80">{item.description}</p>
-              </li>
-            ))}
-          </ul>
+      {/* Tarjetas: 1 columna en celular, 3 desde md (768px) */}
+      <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+        {data.map((item) => (
+          <li
+            key={item.name}
+            className="rounded-xl border border-gray-300 p-6 duration-500 hover:-translate-y-1 hover:bg-[#16a34a]/10 dark:border-white/30 dark:hover:bg-[#4ade80]/10"
+          >
+            {item.icon}
+            <h3 className="my-2 font-semibold text-[#14532d] dark:text-[#bbf7d0]">{item.name}</h3>
+            <p className="text-sm leading-6 text-gray-600 dark:text-white/80">{item.description}</p>
+          </li>
+        ))}
+      </ul>
 
-          <h4 className="mb-4 mt-8 text-[#16a34a] dark:text-[#4ade80]">Herramientas que utilizo</h4>
-          <div className="grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-7">
-            {TOOLS.map((tool) => (
-              <div
-                key={tool}
-                className="flex flex-col items-center gap-1 text-center transition-transform duration-200 hover:scale-110"
-              >
-                <TechIcon name={tool} className="h-7 w-7" />
-                <span className="text-xs font-semibold tracking-wide text-zinc-700 dark:text-zinc-300">{tool}</span>
-              </div>
-            ))}
+      {/* Herramientas: la cuadrícula acomoda tantas columnas como quepan (mín. 88px cada una) */}
+      <h4 className="mb-5 mt-12 text-center text-[#16a34a] lg:text-left dark:text-[#4ade80]">Herramientas que utilizo</h4>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-x-3 gap-y-6">
+        {TOOLS.map((tool) => (
+          <div
+            key={tool}
+            className="flex flex-col items-center gap-1.5 text-center transition-transform duration-200 hover:scale-110"
+          >
+            <TechIcon name={tool} className="h-8 w-8" />
+            <span className="text-xs font-semibold tracking-wide text-zinc-700 dark:text-zinc-300">{tool}</span>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   )

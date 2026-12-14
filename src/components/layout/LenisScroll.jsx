@@ -6,6 +6,9 @@ import { setLenis } from '../../lib/scroll'
 // para que funcionen igual desde la portada y desde las páginas de proyecto.
 export default function LenisScroll() {
   useEffect(() => {
+    // Con "reducir movimiento" activado en el sistema se usa el scroll nativo.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
     const lenis = new Lenis({ duration: 1.2, smoothWheel: true })
     setLenis(lenis)
 

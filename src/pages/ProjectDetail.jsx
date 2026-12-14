@@ -42,34 +42,34 @@ export default function ProjectDetail() {
   const gallery = project.gallery.filter((g) => g.src !== project.cover)
 
   return (
-    <main className="px-[6%] pb-10 pt-28 font-montserrat text-[#14532d] lg:px-[10%] dark:text-[#bbf7d0]">
+    <main className="section-container max-w-6xl pb-10 pt-24 font-montserrat text-[#14532d] sm:pt-28 dark:text-[#bbf7d0]">
       <SectionLink
         to="work"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[#16a34a] hover:underline dark:text-[#4ade80]"
+        className="-ml-1 inline-flex min-h-11 items-center gap-2 px-1 text-sm font-semibold text-[#16a34a] hover:underline dark:text-[#4ade80]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Volver a proyectos
       </SectionLink>
 
       {/* Encabezado */}
-      <header className="mt-6 max-w-3xl">
+      <header className="mt-4 max-w-3xl">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider">
           <span className="rounded-full bg-[#16a34a]/10 px-2.5 py-1 text-[#15803d] dark:bg-[#4ade80]/15 dark:text-[#86efac]">
             {project.category}
           </span>
           <span className="text-zinc-500 dark:text-zinc-400">{project.year}</span>
         </div>
-        <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-300">{project.tagline}</p>
+        <h1 className="mt-3 text-balance text-[clamp(2rem,7vw,3rem)] font-bold leading-tight">{project.title}</h1>
+        <p className="mt-4 text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-zinc-300">{project.tagline}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <ProjectLinks links={project.links} />
         </div>
       </header>
 
-      {/* Vista previa principal (ancho limitado para que las capturas pequeñas no se pixelen) */}
-      <div className="mx-auto mt-10 max-w-5xl">
+      {/* Vista previa principal: mismo ancho que el resto del contenido */}
+      <div className="mt-8 sm:mt-10">
         {project.coverDevice === 'mobile' ? (
-          <div className="flex justify-center rounded-3xl bg-gradient-to-br from-[#16a34a]/25 via-[#4ade80]/10 to-transparent px-6 py-10">
-            <PhoneFrame src={project.cover} alt={`Vista previa de ${project.title}`} className="w-[240px] sm:w-[280px]" loading="eager" />
+          <div className="flex justify-center rounded-3xl bg-gradient-to-br from-[#16a34a]/25 via-[#4ade80]/10 to-transparent px-6 py-8 sm:py-10">
+            <PhoneFrame src={project.cover} alt={`Vista previa de ${project.title}`} className="w-[min(240px,70vw)] sm:w-[280px]" loading="eager" />
           </div>
         ) : (
           <BrowserFrame
@@ -84,7 +84,7 @@ export default function ProjectDetail() {
       </div>
 
       {/* Contenido + ficha */}
-      <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_320px]">
+      <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           <h2 className="text-2xl font-semibold">Sobre el proyecto</h2>
           {project.description.map((p) => (
@@ -104,7 +104,7 @@ export default function ProjectDetail() {
           </ul>
         </div>
 
-        <aside className="h-max rounded-2xl border border-gray-200 bg-white/70 p-6 backdrop-blur lg:sticky lg:top-28 dark:border-white/10 dark:bg-white/[0.04]">
+        <aside className="h-max rounded-2xl border border-gray-200 bg-white/70 p-5 backdrop-blur sm:p-6 lg:sticky lg:top-28 dark:border-white/10 dark:bg-white/[0.04]">
           <div className="flex flex-col gap-5">
             <Info icon={User} label="Rol">{project.role}</Info>
             <Info icon={Calendar} label="Año">{project.year}</Info>
@@ -123,14 +123,14 @@ export default function ProjectDetail() {
 
       {/* Capturas */}
       {gallery.length > 0 && (
-        <section className="mt-16">
+        <section className="mt-12 sm:mt-16">
           <h2 className="mb-6 text-2xl font-semibold">Capturas</h2>
           <Gallery items={gallery} title={project.title} url={project.links.demo} />
         </section>
       )}
 
       {/* Anterior / siguiente */}
-      <nav className="mt-20 grid gap-4 border-t border-gray-300 pt-8 sm:grid-cols-2 dark:border-white/15" aria-label="Más proyectos">
+      <nav className="mt-14 grid gap-4 border-t border-gray-300 pt-8 sm:mt-20 sm:grid-cols-2 dark:border-white/15" aria-label="Más proyectos">
         <Link
           to={`/proyectos/${prev.slug}`}
           className="group rounded-2xl border border-gray-200 p-5 transition hover:border-[#16a34a]/50 hover:bg-[#16a34a]/5 dark:border-white/10 dark:hover:bg-[#4ade80]/5"

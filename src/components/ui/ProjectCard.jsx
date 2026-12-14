@@ -5,7 +5,7 @@ import { BrowserFrame, PhoneFrame } from './DeviceFrame'
 import TechBadge from './TechBadge'
 
 export function ProjectLinks({ links, size = 'md' }) {
-  const pad = size === 'sm' ? 'px-3 py-1.5 text-sm' : 'px-4 py-2 text-sm'
+  const pad = size === 'sm' ? 'min-h-10 px-3.5 py-2 text-sm' : 'min-h-11 px-4 py-2 text-sm'
   return (
     <>
       {links.demo && (
@@ -80,7 +80,7 @@ function Meta({ project }) {
 export function FeaturedProjectCard({ project }) {
   const to = `/proyectos/${project.slug}`
   return (
-    <article className="group grid items-center gap-8 rounded-3xl border border-[#16a34a]/30 bg-white/70 p-5 shadow-[0_10px_50px_rgba(22,163,74,0.12)] backdrop-blur sm:p-8 lg:grid-cols-[1.25fr_1fr] dark:border-[#4ade80]/25 dark:bg-white/[0.04]">
+    <article className="group grid items-center gap-6 rounded-3xl border border-[#16a34a]/30 bg-white/70 p-4 shadow-[0_10px_50px_rgba(22,163,74,0.12)] backdrop-blur sm:gap-8 sm:p-6 lg:p-8 xl:grid-cols-[1.25fr_1fr] dark:border-[#4ade80]/25 dark:bg-white/[0.04]">
       <Link to={to} aria-label={`Ver el proyecto ${project.title}`}>
         <Cover project={project} tall />
       </Link>
@@ -91,7 +91,7 @@ export function FeaturedProjectCard({ project }) {
         </span>
         <Meta project={project} />
         <h3 className="text-3xl font-bold text-[#14532d] sm:text-4xl dark:text-[#bbf7d0]">{project.title}</h3>
-        <p className="text-base leading-7 text-zinc-600 dark:text-zinc-300">{project.description[0]}</p>
+        <p className="text-[15px] leading-7 text-zinc-600 sm:text-base dark:text-zinc-300">{project.description[0]}</p>
         <div className="flex flex-wrap gap-2">
           {project.stack.slice(0, 8).map((t) => (
             <TechBadge key={t} name={t} size="sm" />
@@ -103,7 +103,7 @@ export function FeaturedProjectCard({ project }) {
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <Link
             to={to}
-            className="inline-flex items-center gap-2 rounded-full bg-[#16a34a] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#166534]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#16a34a] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#166534]"
           >
             Ver proyecto <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -120,7 +120,7 @@ export default function ProjectCard({ project }) {
   const rest = project.stack.length - visible.length
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white/70 p-4 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(22,163,74,0.15)] dark:border-white/10 dark:bg-white/[0.04]">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white/70 p-3 shadow-sm sm:p-4 backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(22,163,74,0.15)] dark:border-white/10 dark:bg-white/[0.04]">
       <Link to={to} aria-label={`Ver el proyecto ${project.title}`}>
         <Cover project={project} />
       </Link>
@@ -128,7 +128,7 @@ export default function ProjectCard({ project }) {
       <div className="flex flex-1 flex-col gap-3 px-1 pt-5">
         <Meta project={project} />
         <h3 className="text-xl font-bold leading-tight text-[#14532d] dark:text-[#bbf7d0]">
-          <Link to={to} className="hover:underline">
+          <Link to={to} className="-my-2 inline-block py-2 hover:underline">
             {project.title}
           </Link>
         </h3>
@@ -142,7 +142,7 @@ export default function ProjectCard({ project }) {
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
           <Link
             to={to}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#16a34a] px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-[#166534]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#16a34a] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#166534]"
           >
             Ver proyecto <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

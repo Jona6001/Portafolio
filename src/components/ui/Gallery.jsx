@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { BrowserFrame, PhoneFrame } from './DeviceFrame'
 import { lockScroll } from '../../lib/scroll'
 
 // Galería de capturas: las de escritorio en marco de navegador y las móviles en marco de celular.
-// Al hacer clic se abre en grande (lightbox) con flechas y Esc para cerrar.
+// Al hacer clic se abre en grande (lightbox): flechas, teclado (← → Esc) y deslizar con el dedo.
 export default function Gallery({ items, title, url }) {
   const [open, setOpen] = useState(null)
   const total = items.length
 
+  const touchX = useRef(null)
   const close = useCallback(() => setOpen(null), [])
   const move = useCallback((step) => setOpen((i) => (i === null ? i : (i + step + total) % total)), [total])
 
@@ -30,6 +31,17 @@ export default function Gallery({ items, title, url }) {
   const desktop = items.map((item, i) => ({ ...item, i })).filter((it) => it.device !== 'mobile')
   const mobile = items.map((item, i) => ({ ...item, i })).filter((it) => it.device === 'mobile')
   const current = open === null ? null : items[open]
+
+  // Deslizar a izquierda/derecha (más de 50px) cambia de captura.
+  const onTouchStart = (e) => {
+    touchX.current = e.touches[0].clientX
+  }
+  const onTouchEnd = (e) => {
+    if (touchX.current === null) return
+    const dx = e.changedTouches[0].clientX - touchX.current
+    touchX.current = null
+    if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1)
+  }
 
   return (
     <>
@@ -60,7 +72,7 @@ export default function Gallery({ items, title, url }) {
       {mobile.length > 0 && (
         <div className={`flex flex-wrap justify-center gap-8 ${desktop.length ? 'mt-10' : ''}`}>
           {mobile.map((it) => (
-            <figure key={it.src} className="group w-[200px] sm:w-[230px]">
+            <figure key={it.src} className="group w-[min(220px,60vw)] sm:w-[230px]">
               <button
                 type="button"
                 onClick={() => setOpen(it.i)}
@@ -81,13 +93,15 @@ export default function Gallery({ items, title, url }) {
           aria-modal="true"
           aria-label={`${title}: ${current.caption}`}
           data-lenis-prevent
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/85 px-3 py-16 backdrop-blur-sm sm:px-16"
           onClick={close}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
           <button
             type="button"
             onClick={close}
-            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+            className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
             aria-label="Cerrar"
           >
             <X className="h-6 w-6" />
@@ -97,7 +111,7 @@ export default function Gallery({ items, title, url }) {
             src={current.src}
             alt={current.caption}
             onClick={(e) => e.stopPropagation()}
-            className={`rounded-lg object-contain shadow-2xl ${current.device === 'mobile' ? 'max-h-[80vh]' : 'max-h-[80vh] max-w-[92vw]'}`}
+            className={`max-h-[78dvh] max-w-full rounded-lg object-contain shadow-2xl ${current.device === 'mobile' ? '' : 'sm:max-w-[92vw]'}`}
           />
           <p className="mt-4 text-center text-sm text-white/80">
             {current.caption} · {open + 1} / {total}
@@ -111,7 +125,7 @@ export default function Gallery({ items, title, url }) {
                   e.stopPropagation()
                   move(-1)
                 }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+                className="absolute bottom-4 left-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:bottom-auto sm:left-3 sm:top-1/2 sm:-translate-y-1/2"
                 aria-label="Anterior"
               >
                 <ChevronLeft className="h-7 w-7" />
@@ -122,7 +136,7 @@ export default function Gallery({ items, title, url }) {
                   e.stopPropagation()
                   move(1)
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+                className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:bottom-auto sm:right-3 sm:top-1/2 sm:-translate-y-1/2"
                 aria-label="Siguiente"
               >
                 <ChevronRight className="h-7 w-7" />
